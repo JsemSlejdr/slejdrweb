@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="cs" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SLEJDR (@JsemSlejdr) — Dokumenty o internetu</title>
+<meta name="description" content="SLEJDR (@JsemSlejdr) — dokumentární videa o YouTuberech, internetu a příbězích, které zmizely z očí." />
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff3d5a'/%3E%3Cstop offset='1' stop-color='%23ff8a3d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='36' font-weight='900' fill='%23fff' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E" />
+
+<style>
+  :root{
+    --bg:#0a0c11; --bg-soft:#10141c; --card:#141922; --text:#e9edf4;
+    --muted:#8f9bb0; --line:#212a38; --accent:#ff3d5a; --accent-2:#ff8a3d;
+    --radius:16px; --max:1120px; --shadow:0 12px 30px rgba(0,0,0,.35);
+  }
+  [data-theme="light"]{
+    --bg:#f7f8fb; --bg-soft:#eef1f7; --card:#ffffff; --text:#0e1420;
+    --muted:#5b6577; --line:#e2e7f0; --accent:#e11d48; --accent-2:#ea580c;
+    --shadow:0 12px 30px rgba(20,30,60,.10);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Inter,sans-serif;
+    background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  [hidden]{display:none!important}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+  /* HEADER */
+  header{position:sticky;top:0;z-index:60;backdrop-filter:blur(12px);
+    background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:800;letter-spacing:.5px;font-size:1.05rem;display:flex;align-items:center;gap:8px}
+  .logo .dot{width:10px;height:10px;border-radius:50%;
+    background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+  .logo span{background:linear-gradient(90deg,var(--accent),var(--accent-2));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .nav-links{display:flex;gap:24px;font-size:.95rem}
+  .nav-links a{color:var(--muted);transition:color .2s;padding:6px 0;border-bottom:2px solid transparent}
+  .nav-links a:hover,.nav-links a.active{color:var(--text);border-bottom-color:var(--accent)}
+  .nav-actions{display:flex;align-items:center;gap:10px}
+  .icon-btn{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);
+    background:var(--bg-soft);color:var(--text);cursor:pointer;display:grid;place-items:center;
+    font-size:1.05rem;transition:.2s}
+  .icon-btn:hover{border-color:var(--accent)}
+  .burger{display:none;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);
+    background:var(--bg-soft);color:var(--text);cursor:pointer;font-size:1.2rem}
+  .mobile-menu{display:none;border-bottom:1px solid var(--line);
+    background:color-mix(in srgb,var(--bg) 96%,transparent)}
+  .mobile-menu.open{display:block}
+  .mobile-menu a{display:block;padding:14px 24px;color:var(--muted);
+    border-bottom:1px solid var(--line);font-size:1rem}
+  .mobile-menu a:last-child{border-bottom:none}
+  .mobile-menu a:hover{color:var(--text);background:var(--bg-soft)}
+
+  /* VIEWS */
+  .view{display:none}
+  .view.active{display:block;animation:fade .35s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  /* HERO / O MNĚ */
+  .hero{padding:72px 0 72px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:-40% 20% auto -10%;height:520px;
+    background:radial-gradient(circle at 30% 30%,var(--accent),transparent 60%);
+    opacity:.16;filter:blur(60px);pointer-events:none}
+  .eyebrow{color:var(--accent);font-weight:700;font-size:.82rem;letter-spacing:1.6px;
+    text-transform:uppercase;margin:0 0 10px}
+  .hero h1{font-size:clamp(2rem,6vw,3.6rem);line-height:1.08;margin:.2em 0 .25em;letter-spacing:-1px}
+  .hero h1 .handle{display:inline-block;font-size:.42em;font-weight:600;color:var(--muted);
+    letter-spacing:0;vertical-align:middle;margin-left:.35em}
+  .sub{font-size:clamp(1.05rem,2.3vw,1.35rem);font-weight:600;margin:0 0 16px;max-width:60ch}
+  .intro{color:var(--muted);max-width:66ch;font-size:1.02rem;margin:0}
+
+  /* ROZCESTNÍK */
+  .hub-title{margin:40px 0 0;font-size:.82rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:14px}
+  .hub-item{display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:var(--radius);
+    border:1px solid var(--line);background:var(--card);transition:.2s}
+  .hub-item:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:var(--shadow)}
+  .hub-item .ico{font-size:1.5rem}
+  .hub-item strong{font-size:1.03rem}
+  .hub-item small{color:var(--muted);font-size:.86rem;line-height:1.45}
+  .hub-item.hl{background:linear-gradient(90deg,var(--accent),var(--accent-2));border-color:transparent;color:#fff}
+  .hub-item.hl small{color:rgba(255,255,255,.88)}
+  .hub-item.yt{background:#ff0000;border-color:transparent;color:#fff}
+  .hub-item.yt small{color:rgba(255,255,255,.88)}
+
+  /* SPOLEČNÉ */
+  .page{padding:56px 0 80px}
+  .page-head{margin-bottom:34px}
+  .page-head h1{font-size:clamp(1.7rem,3.4vw,2.4rem);margin:0 0 8px;letter-spacing:-.5px}
+  .page-head p{color:var(--muted);margin:0}
+  h2.sec{font-size:clamp(1.3rem,2.4vw,1.7rem);margin:44px 0 16px;letter-spacing:-.4px}
+  .btn{padding:12px 20px;border-radius:12px;font-weight:650;border:1px solid transparent;
+    cursor:pointer;transition:.2s;font-size:.96rem;display:inline-flex;align-items:center;gap:8px}
+  .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#fff}
+  .btn-primary:hover{filter:brightness(1.1);transform:translateY(-2px)}
+  .btn-ghost{background:transparent;border-color:var(--line);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--accent)}
+  .btn-sub{background:#ff0000;color:#fff}
+  .btn-sub:hover{filter:brightness(1.08);transform:translateY(-2px)}
+
+  /* STATS */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .stat b{display:block;font-size:1.6rem;
+    background:linear-gradient(90deg,var(--accent),var(--accent-2));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat span{font-size:.85rem;color:var(--muted)}
+
+  /* SÉRIE */
+  .series{display:grid;gap:14px}
+  .ep{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px;display:grid;grid-template-columns:56px 1fr;gap:18px;align-items:start;transition:.25s}
+  .ep:hover{border-color:var(--accent);transform:translateX(4px)}
+  .ep-num{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;
+    font-weight:800;font-size:1.25rem;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff}
+  .ep h3{margin:0 0 6px;font-size:1.08rem}
+  .ep p{margin:0 0 8px;color:var(--muted);font-size:.92rem}
+  .ep-meta{display:flex;flex-wrap:wrap;gap:8px;font-size:.78rem;color:var(--muted)}
+  .pill{padding:3px 10px;border-radius:999px;background:var(--bg-soft);border:1px solid var(--line)}
+  .pill.done{color:#10b981;border-color:#10b981}
+  .pill.wip{color:var(--accent-2);border-color:var(--accent-2)}
+
+  /* VIDEA */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .video{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;transition:.3s;display:flex;flex-direction:column}
+  .video:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:var(--shadow)}
+  .thumb{aspect-ratio:16/9;position:relative;display:grid;place-items:center;
+    overflow:hidden;padding:12px;text-align:center;background:#0f141c}
+  .thumb-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+  .thumb::after{content:"▶";position:absolute;z-index:3;font-size:1.2rem;color:#fff;
+    background:rgba(0,0,0,.55);width:48px;height:48px;border-radius:50%;
+    display:grid;place-items:center;opacity:.9;transition:.2s}
+  .video:hover .thumb::after{transform:scale(1.12);background:rgba(0,0,0,.75)}
+  .thumb-label{position:relative;z-index:2;font-weight:900;font-size:clamp(.8rem,1.4vw,1.05rem);
+    line-height:1.15;letter-spacing:.3px;text-transform:uppercase;
+    text-shadow:0 2px 8px rgba(0,0,0,.55);max-width:92%;color:#fff}
+  .thumb.has-img .thumb-label{display:none}
+  .dur{position:absolute;bottom:8px;right:10px;font-size:.75rem;color:#fff;
+    background:rgba(0,0,0,.78);padding:2px 8px;border-radius:6px;z-index:4}
+  .video-body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .video-body h3{margin:0;font-size:.96rem;line-height:1.35}
+  .video-body p{margin:0;color:var(--muted);font-size:.85rem;flex:1}
+  .meta{font-size:.78rem;color:var(--muted)}
+  .t-strajkr{background:radial-gradient(circle at 50% 55%,#13d4e8 0 26%,#07131a 27% 100%)}
+  .t-vlak{background:linear-gradient(135deg,#0b4da2,#2f7fe0 55%,#9ecbff)}
+  .t-fizi{background:linear-gradient(135deg,#e7ece9,#b9d6b0 70%,#7fb36f)}
+  .t-fizi .thumb-label{color:#0c7a16;text-shadow:none}
+  .t-minecraft{background:linear-gradient(180deg,#f6b26b,#d98c4a 45%,#8b5a2b)}
+  .t-gta{background:linear-gradient(90deg,#b59b2a 0 48%,#3a6ea5 48% 100%)}
+  .muted-note{color:var(--muted);font-size:.9rem;margin-top:18px}
+  .muted-note a{color:var(--accent);text-decoration:underline}
+
+  /* PROCES */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .step .num{font-size:1.5rem;font-weight:800;line-height:1;
+    background:linear-gradient(90deg,var(--accent),var(--accent-2));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .step h3{margin:10px 0 6px;font-size:1.02rem}
+  .step p{margin:0;color:var(--muted);font-size:.9rem}
+
+  /* TÝM */
+  .gate{max-width:420px;margin:48px auto;background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);padding:26px;text-align:center}
+  .gate h2{margin:0 0 8px;font-size:1.25rem}
+  .gate p{margin:0 0 18px;color:var(--muted);font-size:.92rem}
+  .gate input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);
+    background:var(--bg-soft);color:var(--text);font:inherit;margin-bottom:12px}
+  .gate input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+  .gate .msg{font-size:.86rem;color:var(--accent);margin-top:10px;min-height:1.2em}
+
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
+  table{width:100%;border-collapse:collapse;min-width:780px}
+  th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;
+    font-size:.88rem;vertical-align:top}
+  th{font-size:.72rem;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);
+    background:var(--bg-soft);font-weight:700}
+  tr:last-child td{border-bottom:none}
+  .del{background:transparent;border:1px solid var(--line);color:var(--muted);
+    border-radius:8px;padding:4px 8px;cursor:pointer;font-size:.76rem;transition:.2s}
+  .del:hover{border-color:var(--accent);color:var(--accent)}
+
+  .team-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+  .team-form .span2{grid-column:1/-1}
+  label{font-size:.82rem;color:var(--muted);display:block;margin-bottom:6px}
+  input,textarea,select{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line);
+    background:var(--bg-soft);color:var(--text);font:inherit;resize:vertical}
+  input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+  .form-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+  .form-msg{font-size:.86rem;color:var(--muted);margin:0}
+  .note{font-size:.86rem;color:var(--muted);background:var(--bg-soft);
+    border:1px dashed var(--line);border-radius:12px;padding:12px 14px;margin-top:18px}
+
+  footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);
+    font-size:.86rem;text-align:center}
+  footer a{text-decoration:underline}
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
+
+  @media (max-width:900px){
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .stats{grid-template-columns:repeat(3,1fr)}
+  }
+  @media (max-width:700px){
+    .nav-links{display:none}
+    .burger{display:grid;place-items:center}
+  }
+  @media (max-width:640px){
+    .grid{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr}
+    .ep{grid-template-columns:1fr;gap:10px}
+    .team-form{grid-template-columns:1fr}
+    .hero{padding:52px 0 56px}
+    .page{padding:40px 0 60px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="#/home"><span class="dot"></span><span>SLEJDR</span></a>
+      <div class="nav-links">
+        <a href="#/home" data-route="home">O mně</a>
+        <a href="#/portfolio" data-route="portfolio">Portfolio</a>
+        <a href="#/process" data-route="process">Jak pracuju</a>
+        <a href="mailto:slejdrmanagment@gmail.com">Kontakt</a>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeBtn" aria-label="Přepnout tmavý/světlý režim">🌙</button>
+        <button class="burger" id="burger" aria-label="Otevřít menu" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#/home">O mně</a>
+    <a href="#/portfolio">Portfolio</a>
+    <a href="#/process">Jak pracuju</a>
+    <a href="mailto:slejdrmanagment@gmail.com">Kontakt</a>
+    <a href="#/team">Produkce / Tým</a>
+  </div>
+</header>
+
+<main>
+
+  <!-- ================= O MNĚ (INDEX) ================= -->
+  <section class="view active" id="view-home">
+    <div class="wrap hero">
+      <p class="eyebrow">O mně</p>
+      <h1>SLEJDR <span class="handle">(@JsemSlejdr)</span></h1>
+      <p class="sub">Dokumentární videa o YouTuberech, internetu a příbězích, které zmizely z očí.</p>
+      <p class="intro">
+        Jsem nezávislý český tvůrce dokumentů. Nečekám na drahou techniku — stavím na silném
+        tématu, jasném obalu videa a svižném střihu z archivů, screenshotů a vlastního voiceoveru.
+        Dřív jsem se věnoval i herním videím a RP, teď se naplno soustředím na internetové
+        dokumenty a vyvíjím vlastní produkční web pro budoucí tým.
+      </p>
+
+      <p class="hub-title">Kam dál</p>
+      <div class="hub">
+        <a class="hub-item hl" href="#/portfolio">
+          <span class="ico">🎬</span>
+          <strong>Portfolio</strong>
+          <small>Videa a rozpracovaná 5dílná série.</small>
+        </a>
+        <a class="hub-item yt" href="https://www.youtube.com/@JsemSlejdr/videos" target="_blank" rel="noopener">
+          <span class="ico">▶</span>
+          <strong>YouTube kanál</strong>
+          <small>youtube.com/@JsemSlejdr</small>
+        </a>
+        <a class="hub-item" href="#/process">
+          <span class="ico">🛠</span>
+          <strong>Jak pracuju</strong>
+          <small>Téma → obal videa → řádkový scénář → voiceover → střih.</small>
+        </a>
+        <a class="hub-item" href="#/team">
+          <span class="ico">🗂</span>
+          <strong>Produkce / Tým</strong>
+          <small>Interní tabulka nápadů a stavu výroby.</small>
+        </a>
+        <a class="hub-item" href="mailto:slejdrmanagment@gmail.com">
+          <span class="ico">✉</span>
+          <strong>Kontakt / Spolupráce</strong>
+          <small>slejdrmanagment@gmail.com</small>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PORTFOLIO ================= -->
+  <section class="view" id="view-portfolio">
+    <div class="wrap page">
+      <div class="page-head">
+        <p class="eyebrow">Portfolio</p>
+        <h1>Videa a série</h1>
+        <p>Tvorba SLEJDR — dokumenty o internetu.</p>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><b>64</b><span>odběratelů</span></div>
+        <div class="stat"><b>9 + Shorts</b><span>videí na kanálu</span></div>
+        <div class="stat"><b>5</b><span>dílů rozpracované série</span></div>
+      </div>
+
+      <h2 class="sec">Rozpracovaná 5dílná série</h2>
+      <div class="series">
+
+        <article class="ep">
+          <div class="ep-num">1</div>
+          <div>
+            <h3>Proč zmizeli největší čeští prankeři?</h3>
+            <p>
+              Alt.: <em>Jak jedna změna zabila české pranky</em> · náhledovka:
+              <strong>KONEC ÉRY</strong> · voiceover nahraný, čistá stopa cca 4,5–5 minut.
+            </p>
+            <div class="ep-meta">
+              <span class="pill done">Voiceover hotový</span>
+              <span class="pill wip">Střih</span>
+              <span class="pill">Kapitoly: Úvod · Zlatá éra · První trhliny · Zlomový bod · Co je s nimi dnes</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="ep">
+          <div class="ep-num">2</div>
+          <div>
+            <h3>Jak funguje největší lež českého internetu</h3>
+            <p>Téma falešného bohatství a pronajatých aut.</p>
+            <div class="ep-meta"><span class="pill">Nápad / scénář</span></div>
+          </div>
+        </article>
+
+        <article class="ep">
+          <div class="ep-num">3</div>
+          <div>
+            <h3>Weby, na kterých jsme všichni vyrostli (a proč umřely)</h3>
+            <p>Nostalgie po českém internetu 2010–2015.</p>
+            <div class="ep-meta"><span class="pill">Nápad / scénář</span></div>
+          </div>
+        </article>
+
+        <article class="ep">
+          <div class="ep-num">4</div>
+          <div>
+            <h3>3 vteřiny, které zničily milionový kanál</h3>
+            <p>Chyba v živém vysílání.</p>
+            <div class="ep-meta"><span class="pill">Nápad / scénář</span></div>
+          </div>
+        </article>
+
+        <article class="ep">
+          <div class="ep-num">5</div>
+          <div>
+            <h3>Měl 500 000 odběratelů a pak smazal úplně všechno</h3>
+            <p>Zmizelé kanály bez tváře.</p>
+            <div class="ep-meta"><span class="pill">Nápad / scénář</span></div>
+          </div>
+        </article>
+
+      </div>
+
+      <h2 class="sec">Vybraná videa</h2>
+      <div class="grid">
+
+        <a class="video" href="https://www.youtube.com/@JsemSlejdr/videos" target="_blank" rel="noopener">
+          <div class="thumb t-strajkr">
+            <img class="thumb-img" src="thumb-strajkr.jpg" alt="Kdo je Strajkr" loading="lazy"
+                 onload="this.parentNode.classList.add('has-img')"
+                 onerror="this.style.display='none'">
+            <span class="thumb-label">KDO JE STRAJKR</span>
+            <span class="dur">5:17</span>
+          </div>
+          <div class="video-body">
+            <h3>Jak Strajkr ovládl český YouTube (a proč skončil s Minecraftem)</h3>
+            <p>Dokument o vzestupu a konci jedné z největších českých Minecraft osobností.</p>
+            <span class="meta">● 582 zhlédnutí · před 13 dny</span>
+          </div>
+        </a>
+
+        <a class="video" href="https://www.youtube.com/@JsemSlejdr/videos" target="_blank" rel="noopener">
+          <div class="thumb t-vlak">
+            <img class="thumb-img" src="thumb-vlak.jpg" alt="Dokument o vlaku RegioShark" loading="lazy"
+                 onload="this.parentNode.classList.add('has-img')"
+                 onerror="this.style.display='none'">
+            <span class="thumb-label">RegioShark · DOKUMENT O VLAKU</span>
+            <span class="dur">5:02</span>
+          </div>
+          <div class="video-body">
+            <h3>Proč České dráhy musely utratit miliony za RegioShark? 🚄🦈</h3>
+            <p>Příběh kontroverzní vlakové soupravy a milionových nákupů.</p>
+            <span class="meta">● 1,4 tis. zhlédnutí · před 2 měsíci</span>
+          </div>
+        </a>
+
+        <a class="video" href="https://www.youtube.com/@JsemSlejdr/videos" target="_blank" rel="noopener">
+          <div class="thumb t-fizi">
+            <img class="thumb-img" src="thumb-fizi.jpg" alt="FIZI dokument" loading="lazy"
+                 onload="this.parentNode.classList.add('has-img')"
+                 onerror="this.style.display='none'">
+            <span class="thumb-label">FIZI DOKUMENT</span>
+            <span class="dur">10:00</span>
+          </div>
+          <div class="video-body">
+            <h3>Jak FIZI ovládl český YouTube ?!</h3>
+            <p>Desetiminutový dokument o fenoménu FIZI a jeho vlivu na český YouTube.</p>
+            <span class="meta">● 157 zhlédnutí · před 4 měsíci</span>
+          </div>
+        </a>
+
+        <a class="video" href="https://www.youtube.com/@JsemSlejdr/videos" target="_blank" rel="noopener">
+          <div class="thumb t-minecraft">
+            <img class="thumb-img" src="thumb-minecraft.jpg" alt="Historie Minecraftu" loading="lazy"
+                 onload="this.parentNode.classList.add('has-img')"
+                 onerror="this.style.display='none'">
+            <span class="thumb-label">Historie Minecraftu</span>
+            <span class="dur">2:49</span>
+          </div>
+          <div class="video-body">
+            <h3>🎮 Vývoj Minecraftu od roku 2009 až po dnešek</h3>
+            <p>Rychlý průlet historií a vývojem hry Minecraft.</p>
+            <span class="meta">● 131 zhlédnutí · před 6 měsíci</span>
+          </div>
+        </a>
+
+        <a class="video" href="https://www.youtube.com/@JsemSlejdr/videos" target="_blank" rel="noopener">
+          <div class="thumb t-gta">
+            <img class="thumb-img" src="thumb-gta.jpg" alt="Vývoj GTA 5" loading="lazy"
+                 onload="this.parentNode.classList.add('has-img')"
+                 onerror="this.style.display='none'">
+            <span class="thumb-label">2005 · 2013 · GTA V</span>
+            <span class="dur">2:02</span>
+          </div>
+          <div class="video-body">
+            <h3>Vývoj GTA 5 za 12 let 🔥 | Od roku 2013 do dnes</h3>
+            <p>Jak se GTA V vyvíjelo od roku 2013 až do současnosti.</p>
+            <span class="meta">● 282 zhlédnutí · před 6 měsíci</span>
+          </div>
+        </a>
+
+      </div>
+
+      <p class="muted-note">
+        Celkem 9 videí + Shorts na kanálu —
+        <a href="https://www.youtube.com/@JsemSlejdr/videos" target="_blank" rel="noopener">zobrazit všechny</a>.
+      </p>
+
+      <p style="margin-top:22px">
+        <a class="btn btn-sub" href="https://www.youtube.com/@JsemSlejdr/videos" target="_blank" rel="noopener">▶ YouTube kanál</a>
+        <a class="btn btn-ghost" href="#/home">← Zpět na O mně</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= JAK PRACUJU ================= -->
+  <section class="view" id="view-process">
+    <div class="wrap page">
+      <div class="page-head">
+        <p class="eyebrow">Proces</p>
+        <h1>Jak pracuju</h1>
+        <p>Pět kroků od nápadu k hotovému dokumentu.</p>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <span class="num">01</span>
+          <h3>Téma</h3>
+          <p>Silné téma, které lidi zajímá. YouTuber, kauza, trend nebo nostalgie.</p>
+        </div>
+        <div class="step">
+          <span class="num">02</span>
+          <h3>Obal videa</h3>
+          <p>Jasný titulek a krátký text na náhledovku. Musí fungovat na první pohled.</p>
+        </div>
+        <div class="step">
+          <span class="num">03</span>
+          <h3>Řádkový scénář</h3>
+          <p>Krátké věty. Značky pro pauzy a důraz. Jasná struktura kapitol.</p>
+        </div>
+        <div class="step">
+          <span class="num">04</span>
+          <h3>Voiceover</h3>
+          <p>Nahrávám vlastním hlasem. Čistá stopa po vystříhání pauz.</p>
+        </div>
+        <div class="step">
+          <span class="num">05</span>
+          <h3>Střih</h3>
+          <p>Archivní záběry, screenshoty, titulky a zvukové efekty.</p>
+        </div>
+      </div>
+
+      <p style="margin-top:26px">
+        <a class="btn btn-ghost" href="#/home">← Zpět na O mně</a>
+        <a class="btn btn-primary" href="#/portfolio">Portfolio</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= PRODUKCE / TÝM ================= -->
+  <section class="view" id="view-team">
+    <div class="wrap page">
+      <div class="page-head">
+        <p class="eyebrow">Interní</p>
+        <h1>Produkce / Tým</h1>
+        <p>Přehled nápadů a stavu výroby. Určeno pro tým.</p>
+      </div>
+
+      <div class="gate" id="teamGate">
+        <h2>Vstup pro tým</h2>
+        <p>Zadej přístupový kód.</p>
+        <input id="teamCodeInput" type="password" placeholder="Kód" autocomplete="off">
+        <button class="btn btn-primary" id="teamUnlockBtn" type="button">Odemknout</button>
+        <div class="msg" id="teamGateMsg" role="status"></div>
+      </div>
+
+      <div id="teamContent" hidden>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Datum</th>
+                <th>Název</th>
+                <th>Text na náhledovku</th>
+                <th>Poznámka pro střih</th>
+                <th>Stav</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="ideasBody"></tbody>
+          </table>
+        </div>
+
+        <h2 class="sec">Přidat nápad</h2>
+        <form class="team-form" id="ideaForm" novalidate>
+          <div>
+            <label for="f-date">Datum</label>
+            <input id="f-date" type="date">
+          </div>
+          <div>
+            <label for="f-status">Stav</label>
+            <select id="f-status">
+              <option>Nápad</option>
+              <option>Scénář</option>
+              <option>Voiceover</option>
+              <option>Střih</option>
+              <option>Hotovo</option>
+            </select>
+          </div>
+          <div class="span2">
+            <label for="f-name">Název</label>
+            <input id="f-name" type="text" placeholder="Proč zmizeli největší čeští prankeři?" required>
+          </div>
+          <div>
+            <label for="f-thumb">Text na náhledovku</label>
+            <input id="f-thumb" type="text" placeholder="KONEC ÉRY">
+          </div>
+          <div>
+            <label for="f-note">Poznámka pro střih</label>
+            <input id="f-note" type="text" placeholder="voiceover hotový, čistá stopa 4,5–5 min">
+          </div>
+          <div class="span2 form-actions">
+            <button class="btn btn-primary" type="submit">Přidat nápad</button>
+            <button class="btn btn-ghost" type="button" id="exportBtn">Export JSON</button>
+            <span class="form-msg" id="ideaFormMsg" role="status"></span>
+          </div>
+        </form>
+
+        <p class="note">
+          Data se ukládají do prohlížeče (localStorage). Pro tým: exportuj JSON, commitni ho
+          do repozitáře <code>[doplnit repo]</code> a GitHub Actions web automaticky přepíšou.
+        </p>
+      </div>
+
+      <p style="margin-top:26px">
+        <a class="btn btn-ghost" href="#/home">← Zpět na O mně</a>
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    © <span id="year"></span> SLEJDR (@JsemSlejdr) —
+    <a href="mailto:slejdrmanagment@gmail.com">slejdrmanagment@gmail.com</a> ·
+    <a href="#/team">Interní produkce</a>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* ---------- Téma ---------- */
+  const root = document.documentElement;
+  const themeBtn = document.getElementById('themeBtn');
+  const saved = localStorage.getItem('theme');
+  if (saved) root.setAttribute('data-theme', saved);
+  const syncIcon = () => {
+    themeBtn.textContent = root.getAttribute('data-theme') === 'dark' ? '🌙' : '☀️';
+  };
+  syncIcon();
+  themeBtn.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    syncIcon();
+  });
+
+  /* ---------- Mobilní menu ---------- */
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  function closeMenu() {
+    mobileMenu.classList.remove('open');
+    burger.setAttribute('aria-expanded', false);
+    burger.textContent = '☰';
+  }
+  burger.addEventListener('click', () => {
+    const open = mobileMenu.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open);
+    burger.textContent = open ? '✕' : '☰';
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+
+  /* ---------- Routing pohledů ---------- */
+  const routes = {
+    home: 'view-home',
+    portfolio: 'view-portfolio',
+    process: 'view-process',
+    team: 'view-team'
+  };
+  function route() {
+    let key = (location.hash.replace(/^#\/?/, '') || 'home').split('?')[0];
+    if (!routes[key]) key = 'home';
+    document.querySelectorAll('.view').forEach(v => {
+      v.classList.toggle('active', v.id === routes[key]);
+    });
+    document.querySelectorAll('.nav-links a[data-route]').forEach(a => {
+      a.classList.toggle('active', a.dataset.route === key);
+    });
+    closeMenu();
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', route);
+  route();
+
+  /* ---------- Produkce / Tým ---------- */
+  /* Pozn.: klientský zámek je jen lehká ochrana. Pro opravdové zabezpečení
+     je potřeba server / přihlášení. Kód níže si změň. */
+  const TEAM_CODE = 'slejdr';
+  const STORAGE_KEY = 'slejdr_ideas_v1';
+  const SESSION_KEY = 'slejdr_team_unlocked';
+
+  const defaultIdeas = [
+    { id: 1, date: '', name: 'Proč zmizeli největší čeští prankeři?', thumb: 'KONEC ÉRY',
+      note: 'Voiceover hotový, čistá stopa 4,5–5 min. Kapitoly: Úvod, Zlatá éra, První trhliny, Zlomový bod, Co je s nimi dnes.',
+      status: 'Střih' },
+    { id: 2, date: '', name: 'Jak funguje největší lež českého internetu', thumb: '[doplnit]',
+      note: 'Téma: falešné bohatství a pronajatá auta.', status: 'Nápad' },
+    { id: 3, date: '', name: 'Weby, na kterých jsme všichni vyrostli (a proč umřely)', thumb: '[doplnit]',
+      note: 'Nostalgie po českém internetu 2010–2015.', status: 'Nápad' },
+    { id: 4, date: '', name: '3 vteřiny, které zničily milionový kanál', thumb: '[doplnit]',
+      note: 'Chyba v živém vysílání.', status: 'Nápad' },
+    { id: 5, date: '', name: 'Měl 500 000 odběratelů a pak smazal úplně všechno', thumb: '[doplnit]',
+      note: 'Zmizelé kanály bez tváře.', status: 'Nápad' }
+  ];
+
+  let ideas;
+  try {
+    ideas = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || defaultIdeas.slice();
+  } catch (e) {
+    ideas = defaultIdeas.slice();
+  }
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+
+  function saveIdeas() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(ideas));
+  }
+
+  function statusPill(status) {
+    if (status === 'Hotovo') return 'pill done';
+    if (status === 'Střih' || status === 'Voiceover') return 'pill wip';
+    return 'pill';
+  }
+
+  const ideasBody = document.getElementById('ideasBody');
+  function renderIdeas() {
+    ideasBody.innerHTML = ideas.map(it => `
+      <tr>
+        <td>${esc(it.date || '[doplnit]')}</td>
+        <td>${esc(it.name)}</td>
+        <td>${esc(it.thumb || '[doplnit]')}</td>
+        <td>${esc(it.note || '[doplnit]')}</td>
+        <td><span class="${statusPill(it.status)}">${esc(it.status)}</span></td>
+        <td><button class="del" data-id="${it.id}" type="button">Smazat</button></td>
+      </tr>
+    `).join('');
+  }
+
+  ideasBody.addEventListener('click', (e) => {
+    const btn = e.target.closest('.del');
+    if (!btn) return;
+    const id = Number(btn.dataset.id);
+    ideas = ideas.filter(it => it.id !== id);
+    saveIdeas();
+    renderIdeas();
+  });
+
+  const ideaForm = document.getElementById('ideaForm');
+  const ideaFormMsg = document.getElementById('ideaFormMsg');
+  ideaForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('f-name').value.trim();
+    if (!name) {
+      ideaFormMsg.textContent = 'Zadej název nápadu.';
+      return;
+    }
+    const nextId = ideas.length ? Math.max(...ideas.map(i => i.id)) + 1 : 1;
+    ideas.push({
+      id: nextId,
+      date: document.getElementById('f-date').value,
+      name: name,
+      thumb: document.getElementById('f-thumb').value.trim(),
+      note: document.getElementById('f-note').value.trim(),
+      status: document.getElementById('f-status').value
+    });
+    saveIdeas();
+    renderIdeas();
+    ideaForm.reset();
+    ideaFormMsg.textContent = 'Nápad přidán.';
+    setTimeout(() => { ideaFormMsg.textContent = ''; }, 2500);
+  });
+
+  document.getElementById('exportBtn').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(ideas, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'produkce.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  });
+
+  /* Zámek */
+  const teamGate = document.getElementById('teamGate');
+  const teamContent = document.getElementById('teamContent');
+  const teamCodeInput = document.getElementById('teamCodeInput');
+  const teamGateMsg = document.getElementById('teamGateMsg');
+
+  function unlockTeam() {
+    teamGate.hidden = true;
+    teamContent.hidden = false;
+    renderIdeas();
+  }
+
+  if (sessionStorage.getItem(SESSION_KEY) === '1') {
+    unlockTeam();
+  }
+
+  document.getElementById('teamUnlockBtn').addEventListener('click', () => {
+    if (teamCodeInput.value === TEAM_CODE) {
+      sessionStorage.setItem(SESSION_KEY, '1');
+      teamGateMsg.textContent = '';
+      unlockTeam();
+    } else {
+      teamGateMsg.textContent = 'Nesprávný kód.';
+    }
+  });
+  teamCodeInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') document.getElementById('teamUnlockBtn').click();
+  });
+</script>
+</body>
+</html>
